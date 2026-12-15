@@ -291,7 +291,7 @@ h2:first-child{margin-top:0}
 .partners{position:relative;padding:clamp(28px,3.4vw,40px) 0;background:#fff;border-bottom:1px solid var(--line)}
 .partners__strip{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,40px)}
 .partners__grp{display:flex;flex-direction:column;gap:14px;min-width:0}
-.partners__grp:last-child{flex:1}
+.partners__grp--spons{flex:1}
 .partners__label{font:600 10.5px/1 var(--ff-head);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .partners__logos{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px)}
 .partners__logos--spons{justify-content:space-between}
@@ -301,16 +301,20 @@ h2:first-child{margin-top:0}
 .partners__logos img.red{height:clamp(24px,2.8vw,34px)}
 .partners__logos img.tall{height:clamp(26px,3.1vw,38px)}
 .partners__logos img.macaws{height:clamp(30px,3.6vw,46px)}
+.partners__logos img.media{height:clamp(28px,3.2vw,40px)}
 .partners__div{align-self:stretch;width:1px;background:var(--line);flex:none}
+/* row 1: partners | media partner · row 2: sponsors across the full width */
+.partners__strip{flex-wrap:wrap;justify-content:flex-start;row-gap:26px}
+.partners__grp--spons{flex:1 1 100%;padding-top:24px;border-top:1px solid var(--line)}
+
 @media (max-width:900px){
-  .partners__strip.is-line{flex-direction:column;align-items:center;gap:18px}
-  .partners__line{display:flex;width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .partners__line .marq{display:flex;align-items:center;gap:36px;padding-right:36px;flex:none}
-  .partners__line img{height:28px;width:auto}.partners__line img.aws{height:30px}.partners__line img.tall{height:34px}.partners__line img.macaws{height:40px}
-}
-@media (max-width:900px) and (prefers-reduced-motion:no-preference){
-  .partners__line .marq{animation:marq 26s linear infinite}
-  @keyframes marq{to{transform:translateX(-100%)}}
+  .partners__strip{flex-direction:column;align-items:stretch;gap:22px}
+  .partners__div{display:none}
+  .partners__grp{align-items:center}
+  .partners__grp + .partners__grp{padding-top:22px;border-top:1px solid var(--line)}
+  .partners__logos{flex-wrap:wrap;justify-content:center;gap:16px 28px}
+  .partners__logos--spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:22px 14px;width:100%;max-width:520px}
+  .partners__logos img{height:28px;max-width:100%}.partners__logos img.aws{height:30px}.partners__logos img.tall,.partners__logos img.media{height:34px}.partners__logos img.macaws{height:40px}
 }
 
 /* ---- teaser video (light) ---- */
@@ -483,7 +487,7 @@ h2:first-child{margin-top:0}
 </section>
 
 <!-- PARTNERS · light logo strip, right under the hero -->
-<section class="partners is-light" id="partners" data-theme="light" aria-label="Partners and sponsors">
+<section class="partners is-light" id="partners" data-theme="light" aria-label="Partners, sponsors and media partner">
   <div class="wrap partners__strip rv">
     <div class="partners__grp partners__grp--main">
       <p class="partners__label">In association with</p>
@@ -492,10 +496,16 @@ h2:first-child{margin-top:0}
       </div>
     </div>
     <i class="partners__div" aria-hidden="true"></i>
-    <div class="partners__grp">
+    <div class="partners__grp partners__grp--media">
+      <p class="partners__label">Media partner</p>
+      <div class="partners__logos">
+        <img class="media" src="assets/media-telegraph.png" alt="The Telegraph">
+      </div>
+    </div>
+    <div class="partners__grp partners__grp--spons">
       <p class="partners__label">Supporting sponsors</p>
       <div class="partners__logos partners__logos--spons">
-        <img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-arodek.png" alt="Arodek"><img src="assets/sponsor-trendmicro.png" alt="Trend Micro"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech">
+        <img class="tall" src="assets/sponsor-trendai.png" alt="TrendAI"><img src="assets/sponsor-arodek.png" alt="Arodek"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech"><img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services">
       </div>
     </div>
   </div>
@@ -750,15 +760,6 @@ h2:first-child{margin-top:0}
     vis.addEventListener('mouseleave',()=>vis.classList.remove('is-open'));
   }
 
-  // partners: on small screens all eight logos run in one scrolling line
-  const strip=document.querySelector('.partners__strip');
-  if(strip && matchMedia('(max-width:900px)').matches){
-    const imgs=[...strip.querySelectorAll('.partners__logos img')];
-    const line=document.createElement('div');line.className='partners__line';
-    const t1=document.createElement('div');t1.className='marq';imgs.forEach(i=>t1.appendChild(i));line.appendChild(t1);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t2=t1.cloneNode(true);t2.setAttribute('aria-hidden','true');t2.querySelectorAll('img').forEach(i=>i.alt='');line.appendChild(t2)}
-    strip.innerHTML='<p class="partners__label">Partners &amp; sponsors</p>';strip.appendChild(line);strip.classList.add('is-line');
-  }
 
   // add to calendar (.ics)
   const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
