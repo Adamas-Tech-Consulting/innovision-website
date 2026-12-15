@@ -184,6 +184,7 @@ h2:first-child{margin-top:0}
 .slot__card .slot__sub{margin-top:14px;font:600 10.5px/1 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .slot__panel{list-style:none;margin-top:10px;display:grid;grid-template-columns:1fr;gap:8px}
 .slot__panel li{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:var(--paper,#f3f6fc);box-shadow:inset 0 0 0 1px var(--line)}
+.slot__panel i{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c9dbff,#e9f1ff);display:grid;place-items:center;font:700 13px/1 var(--ff-head);font-style:normal;color:var(--navy)}
 .slot__panel img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%}
 .slot__panel b,.slot__mod b{display:block;font:600 14.5px/1.25 var(--ff-head);color:var(--text)}
 .slot__panel small,.slot__mod small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted)}
@@ -206,12 +207,12 @@ h2:first-child{margin-top:0}
 /* ---- guests (light) ---- */
 .guest-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .guest{grid-column:span 3;position:relative;padding:14px 14px 20px;border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s}
-.guest:nth-last-child(-n+3){grid-column:span 4}
+.guest:nth-last-child(-n+6){grid-column:span 4}
 .guest:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px #bcd0ee,0 26px 50px -34px rgba(28,68,132,.55)}
 .guest__ph{position:relative;aspect-ratio:4/4.4;border-radius:12px;overflow:hidden;background:#dfe8f6}
 .guest__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .5s var(--ease)}
 .guest:hover .guest__ph img{transform:scale(1.04)}
-.guest:nth-last-child(-n+3) .guest__ph{aspect-ratio:4/3.6}
+.guest:nth-last-child(-n+6) .guest__ph{aspect-ratio:4/3.6}
 .guest__ph--init{display:grid;place-items:center;background:linear-gradient(150deg,#dce7fb,#eef3fc)}
 .guest__ph--init span{font:700 clamp(40px,5vw,64px)/1 var(--ff-alt);color:var(--navy);opacity:.75;letter-spacing:.02em}
 .guest__ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(2,6,23,.3),transparent 45%)}
@@ -230,8 +231,8 @@ h2:first-child{margin-top:0}
 .guest--hero p{margin:6px 0 0;font-size:15px;color:#b9c6e6}
 .guest__slot{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#dbe4fb}
 .guest__slot b{font:700 15px/1 var(--ff-alt);color:var(--cyan)}
-@media (max-width:1020px){.guest-grid{grid-template-columns:repeat(6,1fr)}.guest,.guest:nth-last-child(-n+3){grid-column:span 2}.guest:nth-last-child(-n+3) .guest__ph{aspect-ratio:4/4.4}.guest--hero{grid-column:span 6;grid-row:auto}.guest--hero .guest__ph{aspect-ratio:16/10;flex:none;min-height:0}}
-@media (max-width:640px){.guest-grid{grid-template-columns:repeat(2,1fr);gap:12px}.guest,.guest:nth-last-child(-n+3){grid-column:span 1}.guest--hero{grid-column:span 2}.guest--hero .guest__ph{aspect-ratio:4/4.2}.guest:last-child{grid-column:span 2}.guest:last-child .guest__ph{aspect-ratio:16/10}}
+@media (max-width:1020px){.guest-grid{grid-template-columns:repeat(6,1fr)}.guest,.guest:nth-last-child(-n+6){grid-column:span 2}.guest:nth-last-child(-n+6) .guest__ph{aspect-ratio:4/4.4}.guest--hero{grid-column:span 6;grid-row:auto}.guest--hero .guest__ph{aspect-ratio:16/10;flex:none;min-height:0}}
+@media (max-width:640px){.guest-grid{grid-template-columns:repeat(2,1fr);gap:12px}.guest,.guest:nth-last-child(-n+6){grid-column:span 1}.guest--hero{grid-column:span 2}.guest--hero .guest__ph{aspect-ratio:4/4.2}}
 @media (max-width:420px){.guest{padding:10px 10px 16px}.guest__role{top:18px;left:18px;font-size:9px}.guest h3{font-size:15px}}
 
 /* ---- showcase (dark · stage) ---- */
@@ -429,7 +430,7 @@ h2:first-child{margin-top:0}
         <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Innovision 26 Kolkata</span>
       </h1>
       <span class="hero__edition" aria-hidden="true"></span>
-      <p class="hero__lead"><b>Where India’s business leaders shape what’s next.</b> An evening of big ideas, an industry panel, a live AI launch and a fireside chat with Sourav Ganguly.</p>
+      <p class="hero__lead"><b>Where India’s business leaders shape what’s next.</b> An evening of big ideas, two panel discussions, a live AI launch and a fireside chat with Sourav Ganguly.</p>
       <div class="hero__cta">
         <a class="btn btn--v" href="#agenda">View agenda<svg><use href="#i-arrow"/></svg></a>
       </div>
@@ -495,7 +496,7 @@ h2:first-child{margin-top:0}
     </div>
     <div class="reel__about rv">
       <div class="about__copy">
-        <p>Innovision 26 is Adamas Tech Consulting’s flagship technology evening in Kolkata, bringing together CTOs, CIOs and business heads to explore how artificial intelligence is reshaping industry. Held in association with AWS and Redington, the evening features a keynote address, sponsor and industry panels, the launch of Arivoo Learn and Olli, and a fireside chat with Sourav Ganguly — closing with award presentations and a networking dinner.</p>
+        <p>Innovision 26 is Adamas Tech Consulting’s flagship technology evening in Kolkata, bringing together CTOs, CIOs and business heads to explore how artificial intelligence is reshaping industry. Held in association with AWS and Redington, the evening features a vision address, a keynote, two panel discussions, the launch of Arivoo Learn, and a fireside chat with Sourav Ganguly — closing with award presentations and a networking dinner.</p>
       </div>
     </div>
   </div>
@@ -506,27 +507,32 @@ h2:first-child{margin-top:0}
   <div class="wrap">
     <div class="sec-head rv">
       <div><h2>One evening, <em>end to end.</em></h2></div>
-      <p>17 December 2026 · The Calcutta Club, Kolkata. From welcome drinks at 3:00 PM to a networking and cocktail dinner.</p>
+      <p>17 December 2026 · The Calcutta Club, Kolkata. From registration at 3:00 PM to a networking and cocktail dinner.</p>
     </div>
     <div class="agenda__wrap">
       <aside class="agenda__aside rv">
         <div class="agenda__day">17</div>
         <div class="agenda__month">December · Thursday</div>
-        <p>The Calcutta Club, Kolkata. Arrival and welcome drinks from 3:00 PM; the programme opens at 4:05 PM.</p>
+        <p>The Calcutta Club, Kolkata. Registration from 3:00 PM; the programme opens at 4:00 PM.</p>
         <a class="btn" href="#" data-ics>Add to calendar<svg><use href="#i-cal"/></svg></a>
       </aside>
       <ol class="timeline">
-        <li class="slot rv"><div class="slot__time">3:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Welcome</span><h3>Arrival &amp; welcome drinks</h3></div></li>
-        <li class="slot rv"><div class="slot__time">4:05<small>PM</small></div><div class="slot__card"><span class="slot__tag">Opening</span><h3>Welcome address</h3><div class="slot__who"><i>RR</i>Rajat Subhra Roy · Managing Director, Adamas Tech Consulting</div></div></li>
-        <li class="slot rv"><div class="slot__time">4:40<small>PM</small></div><div class="slot__card"><span class="slot__tag">Sponsor panel</span><h3>Sponsor panel with ITC, Trend Micro &amp; Arodek</h3><div class="slot__who"><i>SR</i>Moderated by Saumya Subhra Roy · MD, Adamas Tech Consulting</div></div></li>
-        <li class="slot rv"><div class="slot__time">5:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Address</span><h3>Chairman’s address</h3><div class="slot__who"><i>SR</i>Prof. (Dr.) Samit Ray · Chairman, Rice Adamas Group</div></div></li>
-        <li class="slot rv"><div class="slot__time">5:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address</span><h3>“AI Everywhere — For Every Indian”</h3><div class="slot__who"><i>BD</i>Biswajit Das · Head, Data &amp; AI, AWS</div></div></li>
-        <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Industry panel</h3><p class="slot__sub">Panellists</p><ul class="slot__panel"><li><img src="assets/guests/sachin-tayal.jpg" alt="" loading="lazy"><span><b>Sachin Tayal</b><small>MD, Protiviti</small></span></li><li><img src="assets/guests/meer-afsar-ali.jpg" alt="" loading="lazy"><span><b>Meer Afsar Ali</b><small>Media Personality</small></span></li><li><img src="assets/guests/aman-kumar-gupta.jpg" alt="" loading="lazy"><span><b>Aman Kumar Gupta</b><small>CBO, Vedant Fashions / Manyavar-Mohey</small></span></li></ul><div class="slot__mod"><span class="slot__mod-k">Moderator</span><span class="slot__mod-v"><i>KC</i><span><b>KayCee</b><small>CEO, Adamas Tech Consulting</small></span></span></div></div></li>
-        <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Product launch</span><h3>Arivoo Learn &amp; Olli</h3><p>Live launch of Arivoo’s agentic experiential learning platform.</p><div class="slot__who"><i>RS</i>Rajat Subhra Roy &amp; Samit Deb</div></div></li>
-        <li class="slot slot--v rv"><div class="slot__time">7:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Fireside chat</span><h3>Sourav Ganguly in conversation</h3><div class="slot__who"><i>AA</i>with Amit Anshu · GM &amp; Segment Leader, AWS</div></div></li>
-        <li class="slot rv"><div class="slot__time">7:50<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Presentation</h3><p>Partner recognition</p></div></li>
-        <li class="slot rv"><div class="slot__time">8:10<small>PM</small></div><div class="slot__card"><span class="slot__tag">Closing</span><h3>Closing words</h3><div class="slot__who"><i>KC</i>KayCee · CEO, Adamas Tech Consulting</div></div></li>
-        <li class="slot slot--v rv"><div class="slot__time">8:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Onwards</span><h3>Networking &amp; cocktail dinner</h3></div></li>
+        <li class="slot rv"><div class="slot__time">3:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Welcome</span><h3>Registration</h3></div></li>
+        <li class="slot rv"><div class="slot__time">4:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Opening</span><h3>Welcome Address</h3><div class="slot__who"><i>RR</i>Rajat Subhra Roy · Managing Director, Adamas Tech Consulting</div></div></li>
+        <li class="slot rv"><div class="slot__time">4:15<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Long Service Awards to Adamas Tech employees</h3></div></li>
+        <li class="slot rv"><div class="slot__time">4:35<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>Beyond AI – Unlocking the Human Dividend in an AI-Driven World</h3><p class="slot__sub">Panellists</p><ul class="slot__panel"><li><img src="assets/guests/partha-sengupta.jpg" alt="" loading="lazy"><span><b>Partha Sengupta</b><small>Senior Vice President, ITC Infotech</small></span></li><li><img src="assets/guests/pratik-banerjee.jpg" alt="" loading="lazy"><span><b>Pratik Banerjee</b><small>President, Netcom</small></span></li><li><img src="assets/guests/lokesh-bawariya.jpg" alt="" loading="lazy"><span><b>Lokesh Bawariya</b><small>Principle Solution Architect, TrendAI</small></span></li><li><img src="assets/guests/subrata-saha.jpg" alt="" loading="lazy"><span><b>Subrata Saha</b><small>Director, Arodek</small></span></li></ul><div class="slot__mod"><span class="slot__mod-k">Moderator</span><span class="slot__mod-v"><i>SR</i><span><b>Saumya Subhra Roy</b><small>Director, Adamas Tech Consulting</small></span></span></div></div></li>
+        <li class="slot rv"><div class="slot__time">5:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Address</span><h3>Vision Address</h3><div class="slot__who"><i>SR</i>Prof. (Dr.) Samit Ray · Hon’ble Chancellor, Adamas University and Founder &amp; Chairman, RICE Adamas Group</div></div></li>
+        <li class="slot rv"><div class="slot__time">5:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Keynote address</span><h3>“AI Everywhere – For Every Indian”</h3><div class="slot__who"><i>ST</i>Sachin Tayal · Managing Director, Protiviti</div></div></li>
+        <li class="slot rv"><div class="slot__time">5:30<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Special Recognition – Part 1</h3></div></li>
+        <li class="slot rv"><div class="slot__time">6:00<small>PM</small></div><div class="slot__card"><span class="slot__tag">Panel discussion</span><h3>The Rise of AI and What It Changes for Business, Work and Culture</h3><p class="slot__sub">Panellists</p><ul class="slot__panel"><li><img src="assets/guests/bhasker-joshi.jpg" alt="" loading="lazy"><span><b>Bhasker Joshi</b><small>Head of Corporate Business – Focus Next, AWS</small></span></li><li><img src="assets/guests/meer-afsar-ali.jpg" alt="" loading="lazy"><span><b>Mir Afsar Ali</b></span></li><li><img src="assets/guests/aman-kumar-gupta.jpg" alt="" loading="lazy"><span><b>Aman Kumar Gupta</b><small>Chief Business Officer, Vedant Fashions Limited</small></span></li></ul></div></li>
+        <li class="slot rv"><div class="slot__time">6:30<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Special Recognition – Part 2</h3></div></li>
+        <li class="slot rv"><div class="slot__time">7:00<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">CEO Impact Awards to Adamas Tech employees</h3></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">7:15<small>PM</small></div><div class="slot__card"><span class="slot__tag">Product launch</span><h3>Arivoo Learn</h3><p>Live launch of Arivoo’s agentic experiential learning platform.</p></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">7:40<small>PM</small></div><div class="slot__card"><span class="slot__tag">Fireside chat</span><h3>Sourav Ganguly in conversation</h3><div class="slot__who"><i>SG</i>Sourav Ganguly · Former Indian Captain and Former President, BCCI</div><div class="slot__who"><i>BD</i>with Biswajit Das · Head – Data and AI, AWS</div></div></li>
+        <li class="slot rv"><div class="slot__time">8:05<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Title Partner Recognition</h3></div></li>
+        <li class="slot rv"><div class="slot__time">8:20<small>PM</small></div><div class="slot__card"><h3 style="margin-top:0">Sponsor Recognition</h3></div></li>
+        <li class="slot rv"><div class="slot__time">8:25<small>PM</small></div><div class="slot__card"><span class="slot__tag">Closing</span><h3>Vote of Thanks</h3><div class="slot__who"><i>KC</i>KayCee · Global CEO, Adamas Tech Consulting</div></div></li>
+        <li class="slot slot--v rv"><div class="slot__time">8:30<small>PM</small></div><div class="slot__card"><span class="slot__tag">Onwards</span><h3>Networking &amp; Cocktail Dinner</h3><p>An evening of conversation and connections.</p></div></li>
       </ol>
     </div>
   </div>
@@ -545,17 +551,20 @@ h2:first-child{margin-top:0}
         <div class="guest__body">
           <span class="guest__role guest__role--v">Guest of honour</span>
           <h3>Sourav Ganguly</h3>
-          <p>Guest of Honour · Fireside Chat</p>
-          <div class="guest__slot"><b>7:25 PM</b><span>Fireside chat with Amit Anshu, GM &amp; Segment Leader, AWS</span></div>
+          <p>Former Indian Captain and Former President, BCCI</p>
+          <div class="guest__slot"><b>7:40 PM</b><span>Fireside chat with Biswajit Das, Head – Data and AI, AWS</span></div>
         </div>
       </article>
-      <article class="guest rv"><span class="guest__role">Chairman’s address</span><div class="guest__ph"><img src="assets/guests/samit-ray.jpg" alt="Prof. (Dr.) Samit Ray" loading="lazy"></div><h3>Prof. (Dr.) Samit Ray</h3><p>Chairman, Rice Adamas Group</p></article>
-      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/biswajit-das.jpg" alt="Biswajit Das" loading="lazy"></div><h3>Biswajit Das</h3><p>Head, Data &amp; AI, AWS</p></article>
-      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/meer-afsar-ali.jpg" alt="Meer Afsar Ali" loading="lazy"></div><h3>Meer Afsar Ali</h3><p>Media Personality</p></article>
-      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/aman-kumar-gupta.jpg" alt="Aman Kumar Gupta" loading="lazy"></div><h3>Aman Kumar Gupta</h3><p>CBO, Vedant Fashions Ltd / Manyavar-Mohey</p></article>
-      <article class="guest rv"><span class="guest__role">Fireside chat</span><div class="guest__ph"><img src="assets/guests/amit-anshu.jpg" alt="Amit Anshu" loading="lazy"></div><h3>Amit Anshu</h3><p>GM &amp; Segment Leader, AWS</p></article>
-      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/sachin-tayal.jpg" alt="Sachin Tayal" loading="lazy"></div><h3>Sachin Tayal</h3><p>MD, Protiviti</p></article>
-      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/abhishek-barua.jpg" alt="Abhishek Barua" loading="lazy"></div><h3>Abhishek Barua</h3><p>Associate VP &amp; AWS Business Head, Redington</p></article>
+      <article class="guest rv"><span class="guest__role">Vision address</span><div class="guest__ph"><img src="assets/guests/samit-ray.jpg" alt="Prof. (Dr.) Samit Ray" loading="lazy"></div><h3>Prof. (Dr.) Samit Ray</h3><p>Hon’ble Chancellor, Adamas University · Founder &amp; Chairman, RICE Adamas Group</p></article>
+      <article class="guest rv"><span class="guest__role">Keynote</span><div class="guest__ph"><img src="assets/guests/sachin-tayal.jpg" alt="Sachin Tayal" loading="lazy"></div><h3>Sachin Tayal</h3><p>Managing Director, Protiviti</p></article>
+      <article class="guest rv"><span class="guest__role">Fireside chat</span><div class="guest__ph"><img src="assets/guests/biswajit-das.jpg" alt="Biswajit Das" loading="lazy"></div><h3>Biswajit Das</h3><p>Head – Data and AI, AWS</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/bhasker-joshi.jpg" alt="Bhasker Joshi" loading="lazy"></div><h3>Bhasker Joshi</h3><p>Head of Corporate Business – Focus Next, AWS</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/partha-sengupta.jpg" alt="Partha Sengupta" loading="lazy"></div><h3>Partha Sengupta</h3><p>Senior Vice President, ITC Infotech</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/pratik-banerjee.jpg" alt="Pratik Banerjee" loading="lazy"></div><h3>Pratik Banerjee</h3><p>President, Netcom</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/lokesh-bawariya.jpg" alt="Lokesh Bawariya" loading="lazy"></div><h3>Lokesh Bawariya</h3><p>Principle Solution Architect, TrendAI</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/subrata-saha.jpg" alt="Subrata Saha" loading="lazy"></div><h3>Subrata Saha</h3><p>Director, Arodek</p></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/meer-afsar-ali.jpg" alt="Mir Afsar Ali" loading="lazy"></div><h3>Mir Afsar Ali</h3></article>
+      <article class="guest rv"><span class="guest__role">Panellist</span><div class="guest__ph"><img src="assets/guests/aman-kumar-gupta.jpg" alt="Aman Kumar Gupta" loading="lazy"></div><h3>Aman Kumar Gupta</h3><p>Chief Business Officer, Vedant Fashions Limited</p></article>
     </div>
   </div>
 </section>
@@ -719,7 +728,7 @@ h2:first-child{margin-top:0}
   const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adamas Tech//Innovision//EN','BEGIN:VEVENT',
     'UID:innovision-2026@adamastech','DTSTAMP:'+f(new Date()),'DTSTART:'+f(START),'DTEND:'+f(END),
-    'SUMMARY:Innovision 26 (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5412955;88.3464455','DESCRIPTION:Keynotes\\, panels\\, the launch of Arivoo Learn and Olli and a fireside chat with Sourav Ganguly.',
+    'SUMMARY:Innovision 26 (Adamas Tech)','LOCATION:The Calcutta Club\\, 241 A.J.C. Bose Road\\, Bhowanipore\\, Kolkata 700020','GEO:22.5412955;88.3464455','DESCRIPTION:A keynote\\, two panels\\, the launch of Arivoo Learn and a fireside chat with Sourav Ganguly.',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   document.querySelectorAll('[data-ics]').forEach(a=>{a.href=url;a.download='innovision-26.ics'});
