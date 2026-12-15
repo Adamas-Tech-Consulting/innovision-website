@@ -303,15 +303,19 @@ h2:first-child{margin-top:0}
 .partners__logos img.macaws{height:clamp(30px,3.6vw,46px)}
 .partners__logos img.media{height:clamp(28px,3.2vw,40px)}
 .partners__div{align-self:stretch;width:1px;background:var(--line);flex:none}
-/* row 1: partners | media partner · row 2: sponsors across the full width */
-.partners__strip{flex-wrap:wrap;justify-content:flex-start;row-gap:26px}
-.partners__grp--spons{flex:1 1 100%;padding-top:24px;border-top:1px solid var(--line)}
+/* centred: row 1 = in association with · row 2 = sponsors | media partner */
+.partners__strip{flex-wrap:wrap;justify-content:center;row-gap:24px}
+.partners__grp{align-items:center;text-align:center}
+.partners__grp--main{flex:1 1 100%;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.partners__grp--spons{flex:0 1 auto}
+.partners__logos--spons{justify-content:center}
 
 @media (max-width:900px){
   .partners__strip{flex-direction:column;align-items:stretch;gap:22px}
   .partners__div{display:none}
   .partners__grp{align-items:center}
-  .partners__grp + .partners__grp{padding-top:22px;border-top:1px solid var(--line)}
+  .partners__grp--main{padding-bottom:0;border-bottom:0}
+  .partners__grp + .partners__grp,.partners__div + .partners__grp{padding-top:22px;border-top:1px solid var(--line)}
   .partners__logos{flex-wrap:wrap;justify-content:center;gap:16px 28px}
   .partners__logos--spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:22px 14px;width:100%;max-width:520px}
   .partners__logos img{height:28px;max-width:100%}.partners__logos img.aws{height:30px}.partners__logos img.tall,.partners__logos img.media{height:34px}.partners__logos img.macaws{height:40px}
@@ -495,17 +499,17 @@ h2:first-child{margin-top:0}
         <img class="aws" src="assets/aws-color.svg" alt="AWS"><img class="red" src="assets/redington-green.png" alt="Redington">
       </div>
     </div>
+    <div class="partners__grp partners__grp--spons">
+      <p class="partners__label">Supporting sponsors</p>
+      <div class="partners__logos partners__logos--spons">
+        <img class="tall" src="assets/sponsor-trendai.png" alt="TrendAI"><img src="assets/sponsor-arodek.png" alt="Arodek"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech"><img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services">
+      </div>
+    </div>
     <i class="partners__div" aria-hidden="true"></i>
     <div class="partners__grp partners__grp--media">
       <p class="partners__label">Media partner</p>
       <div class="partners__logos">
         <img class="media" src="assets/media-telegraph.png" alt="The Telegraph">
-      </div>
-    </div>
-    <div class="partners__grp partners__grp--spons">
-      <p class="partners__label">Supporting sponsors</p>
-      <div class="partners__logos partners__logos--spons">
-        <img class="tall" src="assets/sponsor-trendai.png" alt="TrendAI"><img src="assets/sponsor-arodek.png" alt="Arodek"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech"><img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services">
       </div>
     </div>
   </div>
