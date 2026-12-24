@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovision 26 Recap · Kolkata · Adamas Tech</title>
+<meta name="description" content="Highlights from Innovision 26, Adamas Tech Consulting’s technology evening in association with AWS &amp; Redington. The Calcutta Club, Kolkata · 17 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Montserrat+Alternates:wght@600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  Innovision 26 post-event page. Edit recap.src.html, then run `python3 build.py`.
+  Theme CSS is pulled from src.html at build time, so both pages stay in step.
+
+  Anything with class "pending" is waiting for real content. It is hidden from visitors;
+  open recap.html?draft to see it. Fill it in, then remove the "pending" class.
+  Photos: put files in assets/gallery/ and list them in PHOTOS (script at the bottom).
+-->
+<style>
+{{THEME_CSS}}
+
+/* ==== recap page ==== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pending{display:none!important}
+.is-draft .pending{display:revert!important}
+.is-draft .pending.press,.is-draft .pending.quotes{display:grid!important}
+.todo{display:inline-block;padding:6px 10px;border-radius:8px;background:#fff1e2;color:#8a4300;font:600 12px/1.3 var(--ff-head)}
+
+.recap-title{margin-top:30px;font-size:clamp(40px,6vw,78px);line-height:1.04;color:#fff}
+.hero .recap-lockup{margin-top:34px;font-size:clamp(24px,3vw,36px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.facts div{padding:20px 18px;border-radius:14px;background:rgba(2,6,23,.42)}
+.facts dt{font-size:14px;line-height:1.4;color:#c6d2ee}
+.facts dd{font:700 44px/1 var(--ff-alt);color:#fff;margin-bottom:8px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.ticket__foot{margin-top:18px;font-size:14px;color:#c6d2ee}
+.ticket__foot b{display:block;font:600 16px/1.4 var(--ff-head);color:#fff}
+
+.sec-head h2{text-wrap:balance}
+
+/* moments */
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.moment{display:flex;flex-direction:column;padding:clamp(22px,2.6vw,32px);border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.moment h3{font-size:clamp(20px,2vw,25px);color:var(--navy);text-wrap:balance}
+.moment__k{margin-bottom:12px;font:600 13px/1 var(--ff-head);color:var(--accent)}
+.moment p{margin-top:10px;color:var(--muted);font-size:15px}
+.people{list-style:none;padding-top:22px;display:grid;gap:12px}
+.people li{display:flex;align-items:center;gap:12px}
+.people img,.people i{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.people i{display:grid;place-items:center;background:#dce8fd;font:700 13px/1 var(--ff-head);font-style:normal;color:var(--navy)}
+.people b{display:block;font:600 14.5px/1.25 var(--ff-head);color:var(--text)}
+.people small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.moment--lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;padding:0;overflow:hidden;background:var(--midnight) url(assets/bg-arc-dark.jpg) 75% center/cover;box-shadow:none}
+.moment--lead>img{width:100%;height:100%;min-height:360px;max-height:460px;object-fit:cover;object-position:center 18%}
+.moment--lead>div{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,56px);background:linear-gradient(90deg,rgba(2,6,23,.88),rgba(2,6,23,.5))}
+.moment--lead h3{font-size:clamp(28px,3.6vw,44px);color:#fff}
+.moment--lead .moment__k{color:var(--cyan)}
+.moment--lead p{font-size:16px;color:#c7d3f1;max-width:44ch}
+.moment--lead .people b{color:#fff}.moment--lead .people small{color:#b9c6e6}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--paper);color:var(--navy);font:600 14px/1 var(--ff-head);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,18vw,220px);grid-auto-flow:dense;gap:12px}
+.shot{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:#dfe8f6;cursor:zoom-in}
+.shot--big{grid-column:span 2;grid-row:span 2}.shot--wide{grid-column:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.shot:hover img{transform:scale(1.03)}
+.shot--empty{display:grid;place-items:center;padding:16px;text-align:center;cursor:default;box-shadow:inset 0 0 0 1.5px #a9c1e8;font:600 14px/1.4 var(--ff-head);color:var(--navy)}
+.viewer{margin:auto;padding:0;border:0;background:none;max-width:min(1200px,94vw);color:#fff}
+.viewer::backdrop{background:rgba(2,6,23,.92)}
+.viewer img{max-height:80vh;width:auto;margin:auto;border-radius:12px}
+.viewer__bar{display:flex;align-items:center;gap:10px;margin-top:14px}
+.viewer__bar p{margin-right:auto;font-size:14px}
+.viewer__bar button{height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--navy);font:600 14px/1 var(--ff-head);cursor:pointer}
+
+/* glimpse: find your photos by face scan */
+.glimpse{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(28px,5vw,64px);border-radius:28px;background:linear-gradient(90deg,rgba(2,6,23,.9),rgba(2,6,23,.78) 50%,rgba(2,6,23,.2)),var(--midnight) url(assets/bg-arc-dark.jpg) 70% center/cover;color:#fff;overflow:hidden}
+.glimpse h2{font-size:clamp(30px,4.2vw,50px);text-wrap:balance}
+.glimpse h2 em{font-style:normal;color:var(--accent-2)}
+.glimpse__lead{margin-top:16px;max-width:44ch;font-size:17px;color:#c7d3f1}
+.glimpse ol{margin:24px 0 30px;padding-left:22px;display:grid;gap:8px;color:#e7eeff}
+.glimpse li::marker{font:700 15px var(--ff-alt);color:var(--cyan)}
+.glimpse .btn[aria-disabled=true]{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);cursor:default;transform:none}
+.scan{position:relative;width:min(100%,320px);aspect-ratio:1;justify-self:center;border-radius:24px;overflow:hidden;background:rgba(2,6,23,.5)}
+.scan .reel__corners i{border-color:var(--cyan)}
+.scan svg{position:absolute;inset:17%;width:66%;height:66%;fill:none;stroke:#cfe3ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scan__line{position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--cyan);box-shadow:0 0 18px 3px rgba(92,200,255,.55)}
+@media (prefers-reduced-motion:no-preference){.scan__line{animation:scan 3.4s ease-in-out infinite alternate}@keyframes scan{from{top:16%}to{top:84%}}}
+@media (max-width:900px){.glimpse{grid-template-columns:1fr}.scan{width:min(70%,260px);order:-1}}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--navy)}
+.award{padding:28px clamp(18px,2.4vw,32px) 8px 0}
+.award+.award{padding-left:clamp(18px,2.4vw,32px);border-left:1px solid var(--line)}
+.award h3{font-size:21px;color:var(--navy)}
+.award p{margin-top:8px;font-size:15px;color:var(--muted)}
+.award .todo{margin-top:16px}
+
+/* speakers */
+.faces{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:28px 16px}
+.faces img{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;object-position:center 18%;background:#dfe8f6}
+.faces b{display:block;margin-top:12px;font:600 15px/1.3 var(--ff-head);color:var(--text)}
+.faces small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
+
+/* quotes + press */
+.quotes,.press{grid-template-columns:repeat(3,1fr);gap:16px}
+.quotes>*,.press>*{padding:26px;border-radius:var(--radius);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.quotes b,.press b{display:block;margin-top:18px;font:600 15px/1.3 var(--ff-head);color:var(--navy)}
+.quotes small,.press small{font-size:13px;color:var(--muted)}
+.press-title{margin:56px 0 20px;font-size:26px;color:var(--navy)}
+
+/* closing */
+.closing{text-align:center}
+.closing.bg-arc::after{background:rgba(2,6,23,.62)}
+.closing h2{font-size:clamp(34px,5vw,62px);color:#fff;text-wrap:balance}
+.closing p{margin:18px auto 0;max-width:52ch;font-size:17px;color:#c7d3f1}
+.closing .hero__cta{justify-content:center}
+
+@media (max-width:900px){
+  .moments,.awards,.quotes,.press{grid-template-columns:1fr}
+  .is-draft .pending.press,.is-draft .pending.quotes{grid-template-columns:1fr}
+  .moment--lead{grid-template-columns:1fr}
+  .moment--lead>img{height:340px;min-height:0}
+  .award,.award+.award{padding:24px 0;border-left:0}
+  .award+.award{border-top:1px solid var(--line)}
+  .faces{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:42vw}
+}
+@media (max-width:480px){.faces{grid-template-columns:repeat(2,1fr)}.facts dd{font-size:36px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has('draft'))document.body.classList.add('is-draft')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Innovision 26 recap, back to top">
+      <span class="lockup"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#highlights">Highlights</a></li>
+      <li class="pending" data-gallery><a href="#gallery">Gallery</a></li>
+      <li><a href="#glimpse">Glimpse</a></li><li><a href="#launch">Launch</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero is-dark bg-arc" data-theme="dark">
+  <span class="hero__glow" aria-hidden="true"></span>
+  <div class="wrap hero__grid">
+    <div>
+      <div class="hero__host"><img src="assets/adamas-white.png" alt="Adamas Tech Consulting"></div>
+      <span class="lockup recap-lockup" aria-hidden="true"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+      <h1 class="recap-title"><span class="sr">Innovision 26: </span>Thank you, Kolkata.</h1>
+      <p class="hero__lead">On 17 December, business and technology leaders came together at The Calcutta Club to talk about AI, work and what comes next. Here is the evening again.</p>
+      <div class="hero__cta">
+        <a class="btn btn--v" href="#highlights">See the highlights<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <aside class="ticket" aria-label="The evening in numbers">
+      <dl class="facts">
+        <div><dt>guest speakers and panellists</dt><dd>11</dd></div>
+        <div><dt>panel discussions</dt><dd>2</dd></div>
+        <div><dt>fireside chat with Sourav Ganguly</dt><dd>1</dd></div>
+        <div><dt>AI platform launched on stage</dt><dd>1</dd></div>
+      </dl>
+      <p class="pending"><span class="todo" style="margin-top:14px">To add: number of guests and companies</span></p>
+      <p class="ticket__foot"><b>17 December 2026</b>The Calcutta Club, Kolkata</p>
+    </aside>
+  </div>
+</section>
+
+<section class="partners is-light" data-theme="light" aria-label="Partners, sponsors and media partner">
+  <div class="wrap partners__strip rv">
+    <div class="partners__grp partners__grp--main">
+      <p class="partners__label">In association with</p>
+      <div class="partners__logos"><img class="aws" src="assets/aws-color.svg" alt="AWS"><img class="red" src="assets/redington-green.png" alt="Redington"></div>
+    </div>
+    <div class="partners__grp partners__grp--spons">
+      <p class="partners__label">Supporting sponsors</p>
+      <div class="partners__logos partners__logos--spons">
+        <img class="tall" src="assets/sponsor-trendai.png" alt="TrendAI"><img src="assets/sponsor-arodek.png" alt="Arodek"><img class="tall" src="assets/sponsor-netcom.png" alt="Netcom Infotech"><img class="macaws" src="assets/sponsor-macaws.png" alt="Macaws Infotech"><img src="assets/sponsor-rac.png" alt="RAC IT Solutions"><img class="tall" src="assets/sponsor-qucatalyst.png" alt="QuCatalyst Corporate Services">
+      </div>
+    </div>
+    <i class="partners__div" aria-hidden="true"></i>
+    <div class="partners__grp partners__grp--media">
+      <p class="partners__label">Media partner</p>
+      <div class="partners__logos"><img class="media" src="assets/media-telegraph.png" alt="The Telegraph"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT FILM · set data-vimeo to the film's Vimeo id, then remove "pending" and the .todo line -->
+<section class="reel sec is-light pending" id="film" data-theme="light">
+  <div class="wrap">
+    <div class="reel__head">
+      <h2>Watch the <em>evening.</em></h2>
+      <p><span class="todo">To add: highlight film. The teaser plays here for now.</span></p>
+    </div>
+    <div class="reel__stage" style="--s:1">
+      <div class="reel__frame" id="film-frame" data-vimeo="1254528162" role="button" tabindex="0" aria-label="Play the film">
+        <img src="assets/teaser-poster.jpg" alt="" loading="lazy">
+        <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec is-soft" id="highlights" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><h2>What we <em>talked about.</em></h2></div>
+      <p>A vision address, a keynote, two panel discussions and a fireside chat with our guest of honour.</p>
+    </div>
+    <div class="moments">
+      <article class="moment moment--lead rv">
+        <img src="assets/guests/sourav-ganguly.jpg" alt="Sourav Ganguly">
+        <div>
+          <span class="moment__k">Fireside chat</span>
+          <h3>Sourav Ganguly in conversation</h3>
+          <p>Our guest of honour, the former Indian captain and former BCCI President, sat down with Biswajit Das of AWS.</p>
+          <ul class="people"><li><img src="assets/guests/biswajit-das.jpg" alt=""><span><b>Biswajit Das</b><small>Head – Data and AI, AWS</small></span></li></ul>
+        </div>
+      </article>
+      <article class="moment rv">
+        <span class="moment__k">Address</span>
+        <h3>Vision Address</h3>
+        <ul class="people"><li><img src="assets/guests/samit-ray.jpg" alt="" loading="lazy"><span><b>Prof. (Dr.) Samit Ray</b><small>Hon’ble Chancellor, Adamas University · Founder &amp; Chairman, RICE Adamas Group</small></span></li></ul>
+      </article>
+      <article class="moment rv">
+        <span class="moment__k">Keynote</span>
+        <h3>AI Everywhere – For Every Indian</h3>
+        <ul class="people"><li><img src="assets/guests/sachin-tayal.jpg" alt="" loading="lazy"><span><b>Sachin Tayal</b><small>Managing Director, Protiviti</small></span></li></ul>
+      </article>
+      <article class="moment rv">
+        <span class="moment__k">Panel discussion</span>
+        <h3>Beyond AI – Unlocking the Human Dividend in an AI-Driven World</h3>
+        <ul class="people">
+          <li><img src="assets/guests/partha-sengupta.jpg" alt="" loading="lazy"><span><b>Partha Sengupta</b><small>Senior Vice President, ITC Infotech</small></span></li>
+          <li><img src="assets/guests/pratik-banerjee.jpg" alt="" loading="lazy"><span><b>Pratik Banerjee</b><small>President, Netcom</small></span></li>
+          <li><img src="assets/guests/lokesh-bawariya.jpg" alt="" loading="lazy"><span><b>Lokesh Bawariya</b><small>Principal Solution Architect, TrendAI</small></span></li>
+          <li><img src="assets/guests/subrata-saha.jpg" alt="" loading="lazy"><span><b>Subrata Saha</b><small>Director, Arodek</small></span></li>
+          <li><i>SR</i><span><b>Saumya Subhra Roy, moderator</b><small>Managing Director, Adamas Tech Consulting</small></span></li>
+        </ul>
+      </article>
+      <article class="moment rv">
+        <span class="moment__k">Panel discussion</span>
+        <h3>The Rise of AI and What It Changes for Business, Work and Culture</h3>
+        <ul class="people">
+          <li><img src="assets/guests/bhasker-joshi.jpg" alt="" loading="lazy"><span><b>Bhasker Joshi</b><small>Head of Corporate Business – Focus Next, AWS</small></span></li>
+          <li><img src="assets/guests/meer-afsar-ali.jpg" alt="" loading="lazy"><span><b>Meer Afsar Ali</b><small>Media Personality</small></span></li>
+          <li><img src="assets/guests/aman-kumar-gupta.jpg" alt="" loading="lazy"><span><b>Aman Kumar Gupta</b><small>Chief Business Officer, Vedant Fashions Limited</small></span></li>
+          <li><i>KC</i><span><b>KayCee, moderator</b><small>Global CEO, Adamas Tech Consulting</small></span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY · appears by itself once PHOTOS has entries -->
+<section class="sec is-light pending" id="gallery" data-theme="light" data-gallery>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Moments from <em>the evening.</em></h2></div>
+      <p>Photos from the stage, the awards and the dinner that followed.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter photos"></div>
+    <div class="gallery" id="shots"></div>
+  </div>
+</section>
+
+<!-- GLIMPSE · face-scan photo finder. Paste the link into GLIMPSE_URL (script at the bottom) to switch the button on -->
+<section class="sec is-light" id="glimpse" data-theme="light">
+  <div class="wrap">
+    <div class="glimpse rv">
+      <div>
+        <h2>Get your <em>glimpse.</em></h2>
+        <p class="glimpse__lead">Were you at Innovision 26? Scan your face to find the photos you’re in.</p>
+        <ol><li>Open the photo finder</li><li>Scan your face</li><li>See and save your photos</li></ol>
+        <a class="btn btn--v" id="glimpseBtn" role="link" aria-disabled="true">Photo finder opening soon</a>
+      </div>
+      <div class="scan" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 10c-20 0-30 14-30 33 0 25 14 47 30 47s30-22 30-47c0-19-10-33-30-33Z"/><path d="M31 41c3-3 9-3 12 0M57 41c3-3 9-3 12 0M50 46l-4 15h8M40 72c6 5 14 5 20 0"/></svg>
+        <span class="reel__corners"><i></i><i></i><i></i><i></i></span>
+        <span class="scan__line"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase sec is-dark bg-arc" id="launch" data-theme="dark">
+  <div class="wrap teaser">
+    <div class="teaser__copy rv">
+      <h2>Arivoo Learn is <em>here.</em></h2>
+      <p>Arivoo’s agentic experiential learning platform launched live on the Innovision stage. With it came Olli, a learning companion that answers questions, explains ideas and helps every learner find their way.</p>
+      <div class="teaser__on"><span>An AI agent by</span><img src="assets/arivoo.png" alt="Arivoo"></div>
+      <p class="pending"><span class="todo">To add: Arivoo Learn link and launch film</span></p>
+    </div>
+    <div class="teaser__vis is-open rv">
+      <div class="olli-stage" style="cursor:default">
+        <span class="olli-stage__ring" aria-hidden="true"></span>
+        <span class="olli-spark s1" aria-hidden="true"></span><span class="olli-spark s2" aria-hidden="true"></span><span class="olli-spark s3" aria-hidden="true"></span>
+        <div class="olli"><img src="assets/olli-cutout.png" alt="Olli, Arivoo’s blue owl"></div>
+        <span class="olli-shadow" aria-hidden="true"></span>
+      </div>
+      <p class="olli-bubble">Hoo! Lovely to meet you, <b>Kolkata</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec is-soft" id="awards" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><h2>The people we <em>celebrated.</em></h2></div>
+      <p>Between the big ideas, we stopped to thank the people behind the work.</p>
+    </div>
+    <div class="awards rv">
+      <article class="award"><h3>Long Service Awards</h3><p>For the Adamas Tech colleagues who have been with us through the years.</p><div class="pending"><span class="todo">To add: names and photos</span></div></article>
+      <article class="award"><h3>CEO Impact Awards</h3><p>For the Adamas Tech colleagues whose work made a difference.</p><div class="pending"><span class="todo">To add: names and photos</span></div></article>
+      <article class="award"><h3>Special Recognition</h3><p>Honours presented on stage across the evening, along with our title partners and sponsors.</p><div class="pending"><span class="todo">To add: names, companies and photos</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec is-light" id="speakers" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><h2>Thank you to <em>our speakers.</em></h2></div>
+      <p>For your time, your candour and the conversations that carried on into dinner.</p>
+    </div>
+    <ul class="faces rv">
+      <li><img src="assets/guests/sourav-ganguly.jpg" alt="" loading="lazy"><b>Sourav Ganguly</b><small>Former Indian Captain and Former President, BCCI</small></li>
+      <li><img src="assets/guests/samit-ray.jpg" alt="" loading="lazy"><b>Prof. (Dr.) Samit Ray</b><small>Adamas University, RICE Adamas Group</small></li>
+      <li><img src="assets/guests/sachin-tayal.jpg" alt="" loading="lazy"><b>Sachin Tayal</b><small>Protiviti</small></li>
+      <li><img src="assets/guests/biswajit-das.jpg" alt="" loading="lazy"><b>Biswajit Das</b><small>AWS</small></li>
+      <li><img src="assets/guests/bhasker-joshi.jpg" alt="" loading="lazy"><b>Bhasker Joshi</b><small>AWS</small></li>
+      <li><img src="assets/guests/partha-sengupta.jpg" alt="" loading="lazy"><b>Partha Sengupta</b><small>ITC Infotech</small></li>
+      <li><img src="assets/guests/pratik-banerjee.jpg" alt="" loading="lazy"><b>Pratik Banerjee</b><small>Netcom</small></li>
+      <li><img src="assets/guests/lokesh-bawariya.jpg" alt="" loading="lazy"><b>Lokesh Bawariya</b><small>TrendAI</small></li>
+      <li><img src="assets/guests/subrata-saha.jpg" alt="" loading="lazy"><b>Subrata Saha</b><small>Arodek</small></li>
+      <li><img src="assets/guests/meer-afsar-ali.jpg" alt="" loading="lazy"><b>Meer Afsar Ali</b><small>Media Personality</small></li>
+      <li><img src="assets/guests/aman-kumar-gupta.jpg" alt="" loading="lazy"><b>Aman Kumar Gupta</b><small>Vedant Fashions Limited</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUOTES + PRESS · real, approved words and links only -->
+<section class="sec is-soft pending" id="voices" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>What people <em>said.</em></h2></div></div>
+    <div class="quotes pending">
+      <div><span class="todo">To add: approved quote</span><b>A speaker</b><small>Name, role, company</small></div>
+      <div><span class="todo">To add: approved quote</span><b>A guest</b><small>Name, role, company</small></div>
+      <div><span class="todo">To add: approved quote</span><b>A partner</b><small>Name, role, company</small></div>
+    </div>
+    <h3 class="press-title">In the news</h3>
+    <div class="press pending">
+      <div><span class="todo">To add: article link</span><b>The Telegraph</b><small>Headline and date</small></div>
+      <div><span class="todo">To add: article link</span><b>Other coverage</b><small>Headline and date</small></div>
+      <div><span class="todo">To add: post link</span><b>LinkedIn</b><small>Adamas Tech event post</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="closing sec is-dark bg-arc" data-theme="dark">
+  <div class="wrap rv">
+    <h2>Let’s keep the conversation going.</h2>
+    <p>If something you heard at Innovision 26 sparked an idea for your business, we’d love to talk about it.</p>
+    <div class="hero__cta">
+      <a class="btn btn--v" href="https://adamastechconsulting.com/">Visit Adamas Tech<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="btn btn--ghost" id="share" type="button">Share this page</button>
+    </div>
+    <p class="sr" id="shareMsg" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <span class="lockup lockup--white"><span class="lockup__mark">{{WORDMARK}}</span><span class="lockup__div"></span><span class="lockup__yr"><b>26</b><small>Kolkata</small></span></span>
+        <span class="sep"></span>
+        <img src="assets/adamas-white.png" alt="Adamas Tech Consulting">
+      </div>
+      <ul class="foot__links">
+        <li><a href="#highlights">Highlights</a></li><li class="pending" data-gallery><a href="#gallery">Gallery</a></li><li><a href="#glimpse">Glimpse</a></li><li><a href="#launch">Launch</a></li><li><a href="#awards">Awards</a></li><li><a href="#speakers">Speakers</a></li>
+      </ul>
+    </div>
+    <div class="foot__bot"><span>© 2026 Adamas Tech Consulting</span><span>Innovision 26 · 17 Dec 2026 · The Calcutta Club, Kolkata</span></div>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <img id="viewerImg" alt="">
+  <div class="viewer__bar"><p id="viewerCap"></p><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
+
+<script>
+/* Face-scan photo finder link. Example: 'https://…' . Empty = button shows "opening soon". */
+const GLIMPSE_URL='';
+
+/* Gallery photos, in display order. size: 'big' | 'wide' | '' . Example:
+   {src:'assets/gallery/fireside-01.jpg', alt:'Sourav Ganguly and Biswajit Das on stage', group:'Fireside chat', size:'big'} */
+const PHOTOS=[];
+
+(()=>{
+  const $=id=>document.getElementById(id);
+
+  // nav switches light/dark with the section under it
+  const nav=$('nav'), themed=[...document.querySelectorAll('[data-theme]')];
+  function navTheme(){
+    const y=nav.getBoundingClientRect().bottom-20;
+    const sec=themed.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});
+    nav.classList.toggle('on-light',sec?.dataset.theme==='light');
+  }
+  addEventListener('scroll',navTheme,{passive:true});addEventListener('resize',navTheme);
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+
+  // film: loads Vimeo on click
+  const film=$('film-frame');
+  function playFilm(){
+    if(film.classList.contains('is-playing'))return;
+    const f=document.createElement('iframe');
+    f.src=`https://player.vimeo.com/video/${film.dataset.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1&playsinline=1`;
+    f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Innovision 26 film';
+    f.addEventListener('load',()=>film.classList.add('is-live'));
+    film.append(f);film.classList.add('is-playing');film.removeAttribute('role');film.removeAttribute('tabindex');
+  }
+  film.addEventListener('click',playFilm);
+  film.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playFilm()}});
+
+  // glimpse
+  if(GLIMPSE_URL){
+    const b=$('glimpseBtn');
+    b.href=GLIMPSE_URL;b.target='_blank';b.rel='noopener';b.removeAttribute('role');b.removeAttribute('aria-disabled');
+    b.innerHTML='Find my photos<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+  }
+
+  // gallery
+  const shots=$('shots'), filters=$('filters'), viewer=$('viewer');
+  let list=PHOTOS, at=0;
+  function show(i){
+    at=(i+list.length)%list.length;
+    $('viewerImg').src=list[at].src;$('viewerImg').alt=list[at].alt;$('viewerCap').textContent=list[at].alt;
+    if(!viewer.open)viewer.showModal();
+  }
+  function draw(group){
+    list=group?PHOTOS.filter(p=>p.group===group):PHOTOS;
+    shots.replaceChildren(...list.map((p,i)=>{
+      const b=document.createElement('button'), im=new Image();
+      b.type='button';b.className='shot'+(p.size?' shot--'+p.size:'');
+      im.src=p.src;im.alt=p.alt;im.loading='lazy';b.append(im);b.onclick=()=>show(i);return b;
+    }));
+    filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
+  }
+  if(PHOTOS.length){
+    document.querySelectorAll('[data-gallery]').forEach(n=>n.classList.remove('pending'));
+    ['',...new Set(PHOTOS.map(p=>p.group).filter(Boolean))].forEach(g=>{
+      const b=document.createElement('button');b.type='button';b.dataset.group=g;b.textContent=g||'All photos';b.onclick=()=>draw(g);filters.append(b);
+    });
+    draw('');
+  }else{
+    // draft only: the shot list to ask the photographer for
+    [['Fireside chat, both on stage','big'],['Full room from the back','wide'],['Keynote',''],['Arivoo Learn launch',''],['Panel one','wide'],['Panel two','wide'],['CEO Impact Awards',''],['Long Service Awards',''],['Partners and sponsors',''],['Networking dinner','']].forEach(([t,s])=>{
+      const d=document.createElement('div');d.className='shot shot--empty'+(s?' shot--'+s:'');d.textContent='Photo: '+t;shots.append(d);
+    });
+  }
+  viewer.addEventListener('click',e=>{
+    if(e.target===viewer||e.target.matches('[data-close]'))viewer.close();
+    else if(e.target.dataset.step)show(at+Number(e.target.dataset.step));
+  });
+  viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+
+  // share
+  $('share').addEventListener('click',async()=>{
+    const url=location.origin+location.pathname;
+    try{
+      if(navigator.share)await navigator.share({title:document.title,url});
+      else{await navigator.clipboard.writeText(url);$('share').textContent='Link copied';$('shareMsg').textContent='Link copied'}
+    }catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}
+  });
+  navTheme();
+})();
+</script>
+</body>
+</html>
